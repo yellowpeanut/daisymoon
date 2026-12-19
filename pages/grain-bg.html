@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>grain-bg</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/grain-bg.css">
+  <script src="../scripts/header.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+  <main class="grain">
+    <section class="grain__panel" aria-label="Grain settings">
+      <div class="picker">
+        <div class="picker__targets" role="tablist" aria-label="Colour target">
+          <button class="picker__target is-active" data-target="base" type="button">
+            <span class="picker__target-swatch" id="baseSwatch"></span>
+            Base
+          </button>
+          <button class="picker__target" data-target="grain" type="button">
+            <span class="picker__target-swatch" id="grainSwatch"></span>
+            Grain
+          </button>
+        </div>
+
+        <div class="picker__sv" id="sv">
+          <div class="picker__sv-cursor" id="svCursor"></div>
+        </div>
+
+        <div class="slider-row">
+          <span class="slider-row__label">H</span>
+          <div class="slider-row__track picker__hue" id="hue">
+            <div class="slider-row__cursor" id="hueCursor"></div>
+          </div>
+          <input class="slider-row__number" id="hsvH" type="number" min="0" max="360" step="1" value="0">
+        </div>
+
+        <div class="slider-row">
+          <span class="slider-row__label">S</span>
+          <div class="slider-row__track" id="satSlider">
+            <div class="slider-row__cursor" id="satCursor"></div>
+          </div>
+          <input class="slider-row__number" id="hsvS" type="number" min="0" max="100" step="1" value="0">
+        </div>
+
+        <div class="slider-row">
+          <span class="slider-row__label">V</span>
+          <div class="slider-row__track" id="valSlider">
+            <div class="slider-row__cursor" id="valCursor"></div>
+          </div>
+          <input class="slider-row__number" id="hsvV" type="number" min="0" max="100" step="1" value="0">
+        </div>
+
+        <div class="picker__info">
+          <div class="picker__swatch" id="colorPreview"></div>
+          <input class="picker__hex" id="colorHex" type="text" spellcheck="false" autocomplete="off" value="#000000">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="method">Method</label>
+        <select id="method">
+          <option value="uniform">Uniform</option>
+          <option value="fractal">Fractal</option>
+          <option value="speckle">Speckle</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="field__head">
+          <label for="size">Grain size</label>
+          <output id="sizeVal" for="size">2.00</output>
+        </div>
+        <input id="size" type="range" min="0" max="8" step="0.01" value="2">
+      </div>
+
+      <div class="field">
+        <div class="field__head">
+          <label for="volume">Volume</label>
+          <output id="volumeVal" for="volume">0.50</output>
+        </div>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.5">
+      </div>
+
+      <div class="field">
+        <div class="field__head">
+          <label for="opacity">Opacity</label>
+          <output id="opacityVal" for="opacity">0.50</output>
+        </div>
+        <input id="opacity" type="range" min="0" max="1" step="0.01" value="0.5">
+      </div>
+    </section>
+
+    <section class="grain__preview" aria-label="Preview">
+      <div class="grain__canvas-wrap">
+        <canvas id="preview" width="960" height="540"></canvas>
+      </div>
+      <div class="grain__export">
+        <label class="grain__export-field">
+          <span>W</span>
+          <input id="outW" type="number" min="16" max="4096" step="1" value="1920">
+        </label>
+        <label class="grain__export-field">
+          <span>H</span>
+          <input id="outH" type="number" min="16" max="4096" step="1" value="1080">
+        </label>
+        <select id="outFormat" class="grain__export-format" aria-label="Format">
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+        <button id="save" class="btn" type="button">Save</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../scripts/grain-bg.js"></script>
+</body>
+</html>

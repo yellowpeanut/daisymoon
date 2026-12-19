@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>convert</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/convert.css">
+  <script src="../scripts/header.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+  <main class="convert">
+    <section class="convert__drop" id="drop" aria-label="File drop area">
+      <input id="fileInput" type="file" multiple hidden>
+      <div class="convert__drop-inner">
+        <span class="convert__drop-icon">⇪</span>
+        <span class="convert__drop-text">drop files here or <button class="convert__browse" id="browseBtn" type="button">browse</button></span>
+        <span class="convert__drop-hint">docx · xlsx · pptx · pdf · doc · xls · ppt · png · jpg · webp · tiff · bmp · gif</span>
+      </div>
+    </section>
+
+    <section class="convert__controls" aria-label="Conversion settings">
+      <div class="convert__control">
+        <label for="targetFormat">Convert to</label>
+        <select id="targetFormat">
+          <option value="">— select files first —</option>
+        </select>
+      </div>
+      <label class="convert__check">
+        <input id="compressAfter" type="checkbox">
+        <span>compress</span>
+      </label>
+      <button class="btn" id="convertBtn" type="button" disabled>Convert all</button>
+      <button class="btn btn--ghost" id="clearBtn" type="button">Clear</button>
+    </section>
+
+    <section class="convert__files" id="fileList" aria-live="polite">
+      <p class="convert__empty" id="emptyMsg">No files yet.</p>
+    </section>
+
+    <section class="convert__results" id="results" hidden>
+      <div class="convert__results-head">
+        <span class="convert__results-title">results</span>
+        <button class="btn" id="downloadAllBtn" type="button" disabled>Download all (.zip)</button>
+      </div>
+      <div class="convert__result-list" id="resultList"></div>
+    </section>
+  </main>
+
+  <script src="../scripts/convert.js"></script>
+</body>
+</html>

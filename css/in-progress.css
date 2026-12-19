@@ -1,0 +1,49 @@
+/* ==========================================
+   in-progress.css — work in progress page
+   ========================================== */
+
+.wip {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+.wip__title {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+}
+
+.wip__link {
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.wip__link:hover,
+.wip__link:focus-visible {
+  color: var(--fg);
+  outline: none;
+}
+
+.wip__img {
+  display: block;
+  max-height: 75vh;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--fg);
+  border-radius: var(--radius);
+  background: var(--bg);
+}

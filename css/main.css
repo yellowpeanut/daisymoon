@@ -1,0 +1,109 @@
+@font-face {
+  font-family: "0xProto Nerd Font Propo";
+  src: url("../fonts/0xProto-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "0xProto Nerd Font";
+  src: url("../fonts/0xProto-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+:root {
+  --bg: #151515;
+  --fg: #d0d0d0;
+  --accent: #D7746A;
+
+  /* shape */
+  --radius: 12px;
+  --radius-sm: 6px;
+
+  /* type */
+  --font: "0xProto Nerd Font Propo", "0xProto Nerd Font",
+    ui-monospace, SFMono-Regular, Consolas, "Liberation Mono",
+    monospace;
+}
+
+/* ---------- base ---------- */
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- links ---------- */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ---------- shared layout ---------- */
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* ---------- shared components ---------- */
+.card {
+  width: min(360px, 100%);
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: var(--radius);
+}
+
+/* ---------- a11y ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

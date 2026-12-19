@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>colours</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/colours.css">
+  <script src="../scripts/header.js" defer></script>
+</head>
+<body>
+  <site-header></site-header>
+  <main class="colors-page">
+    <section class="palette" aria-label="Palette">
+      <div class="palette__presets" id="presets"></div>
+      <div class="palette__slots" id="slots"></div>
+    </section>
+
+    <section class="preview" aria-label="Preview">
+      <div class="preview__frame" id="preview">
+        <header class="m-nav">
+          <div class="m-brand">
+            <span class="m-brand__mark">◈</span>
+            <span class="m-brand__name">Acme</span>
+          </div>
+          <nav class="m-nav__links">
+            <a href="#">Product</a>
+            <a href="#">Pricing</a>
+            <a href="#">Docs</a>
+            <a href="#">Blog</a>
+          </nav>
+          <div class="m-nav__actions">
+            <button class="m-btn m-btn--ghost" type="button">Sign in</button>
+            <button class="m-btn m-btn--primary" type="button">Get started</button>
+          </div>
+        </header>
+
+        <section class="m-hero">
+          <span class="m-badge">New · Release 2.0</span>
+          <h1 class="m-hero__title">Ship faster with a<br>unified design system</h1>
+          <p class="m-hero__lead">A flexible toolkit for teams who care about consistency. Build, theme, and scale without rewriting components.</p>
+          <div class="m-hero__actions">
+            <button class="m-btn m-btn--primary m-btn--lg" type="button">Start free trial</button>
+            <button class="m-btn m-btn--ghost m-btn--lg" type="button">View demo</button>
+          </div>
+          <div class="m-hero__meta">No credit card required · 14-day trial</div>
+        </section>
+
+        <section class="m-features">
+          <article class="m-card">
+            <div class="m-card__icon">◐</div>
+            <h3 class="m-card__title">Themeable tokens</h3>
+            <p class="m-card__text">Every color, size, and radius is a token you can override. No hacks.</p>
+          </article>
+          <article class="m-card">
+            <div class="m-card__icon">◑</div>
+            <h3 class="m-card__title">Accessible by default</h3>
+            <p class="m-card__text">Components ship with proper contrast ratios and keyboard support.</p>
+          </article>
+          <article class="m-card">
+            <div class="m-card__icon">◒</div>
+            <h3 class="m-card__title">Works anywhere</h3>
+            <p class="m-card__text">Plain HTML and CSS. Drop it into any framework you already use.</p>
+          </article>
+        </section>
+
+        <section class="m-split">
+          <div class="m-split__content">
+            <h2 class="m-split__title">Built for real products</h2>
+            <p class="m-split__text">From side projects to enterprise platforms, the system scales with you. Override what you need, keep what you don't.</p>
+            <ul class="m-list">
+              <li>Zero runtime dependencies</li>
+              <li>Tree-shakeable by default</li>
+              <li>Dark and light modes included</li>
+            </ul>
+            <div class="m-tags">
+              <span class="m-tag">CSS</span>
+              <span class="m-tag">HTML</span>
+              <span class="m-tag">Tokens</span>
+              <span class="m-tag">A11y</span>
+            </div>
+          </div>
+          <div class="m-split__panel">
+            <div class="m-stat">
+              <div class="m-stat__value">98%</div>
+              <div class="m-stat__label">Lighthouse score</div>
+            </div>
+            <div class="m-stat">
+              <div class="m-stat__value">12kb</div>
+              <div class="m-stat__label">Gzipped core</div>
+            </div>
+            <div class="m-stat">
+              <div class="m-stat__value">4.9</div>
+              <div class="m-stat__label">Average rating</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="m-cta">
+          <h2 class="m-cta__title">Start building today</h2>
+          <p class="m-cta__text">Join thousands of teams shipping consistent interfaces.</p>
+          <div class="m-form">
+            <input class="m-input" type="email" placeholder="you@example.com">
+            <button class="m-btn m-btn--primary" type="button">Subscribe</button>
+          </div>
+        </section>
+
+        <footer class="m-footer">
+          <div class="m-footer__brand">◈ Acme</div>
+          <nav class="m-footer__links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+            <a href="#">Status</a>
+          </nav>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="../scripts/colours.js"></script>
+</body>
+</html>

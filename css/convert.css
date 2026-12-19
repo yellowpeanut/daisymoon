@@ -1,0 +1,353 @@
+/* ==========================================
+   convert.css — file converter page
+   ========================================== */
+
+.convert {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---------- drop area ---------- */
+.convert__drop {
+  border: 1.5px dashed var(--fg);
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  text-align: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.convert__drop.is-drag {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.convert__drop-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.convert__drop-icon {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.convert__drop-text {
+  font-size: 14px;
+  color: var(--fg);
+}
+
+.convert__browse {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.convert__browse:hover {
+  color: var(--fg);
+}
+
+.convert__drop-hint {
+  font-size: 11px;
+  color: var(--fg);
+  opacity: 0.55;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- controls ---------- */
+.convert__controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.convert__control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 200px;
+  min-width: 160px;
+}
+
+.convert__control label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  opacity: 0.7;
+}
+
+.convert__control select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  border-radius: 6px;
+  padding: 9px 32px 9px 10px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%23d0d0d0' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.convert__control select:hover,
+.convert__control select:focus,
+.convert__control select:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+
+.convert__control select option {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.convert__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--fg);
+  cursor: pointer;
+  padding-bottom: 2px;
+}
+
+.convert__check input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  padding: 10px 18px;
+  background: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled),
+.btn:focus-visible:not(:disabled) {
+  background: var(--bg);
+  color: var(--accent);
+  outline: none;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+.btn--ghost:hover:not(:disabled),
+.btn--ghost:focus-visible:not(:disabled) {
+  background: var(--bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- file list ---------- */
+.convert__files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.convert__empty {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--fg);
+  opacity: 0.5;
+  padding: 12px 0;
+}
+
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+
+.file-row__icon {
+  flex: 0 0 24px;
+  font-size: 16px;
+  text-align: center;
+  line-height: 1;
+}
+
+.file-row__info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.file-row__name {
+  font-size: 13px;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-row__meta {
+  font-size: 11px;
+  color: var(--fg);
+  opacity: 0.55;
+  letter-spacing: 0.03em;
+}
+
+.file-row__status {
+  flex: 0 0 auto;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+}
+
+.file-row__status--done {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.file-row__status--error {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.file-row__remove {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  padding: 4px;
+  color: var(--fg);
+  opacity: 0.5;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.file-row__remove:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* ---------- results ---------- */
+.convert__results {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.convert__results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.convert__results-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  opacity: 0.7;
+}
+
+.convert__result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: var(--radius-sm);
+  min-width: 0;
+}
+
+.result-row__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result-row__size {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--fg);
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-row__dl {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  background: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.result-row__dl:hover,
+.result-row__dl:focus-visible {
+  background: var(--bg);
+  color: var(--accent);
+  outline: none;
+}
